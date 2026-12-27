@@ -29,8 +29,8 @@ fig, axs = plt.subplots(4, 1, figsize=(11, 8))
 snede(axs[0], [0, 0, 0], [0, 1, 0], (0, 2), "Horizontale snede y=0 (X-Z): zwaluwstaart links/rechts, muur onder (Z=0)")
 snede(axs[1], [0, b.HOH / 2 - zak, 0], [0, 1, 0], (0, 2),
       "Horizontale snede door bovenste railgaten: M4-verzinking aan muurkant")
-snede(axs[2], [18, 0, 0], [1, 0, 0], (1, 2), "Verticale snede x=18 (Y-Z): kopje van de rail op de ondergesneden bovenrand")
-snede(axs[3], [12, 0, 0], [1, 0, 0], (1, 2), "Verticale snede x=12: verzonken muurschroef bovenaan")
+snede(axs[2], [18, 0, 0], [1, 0, 0], (1, 2), "Verticale snede x=18 (Y-Z): geen aanslag meer, rails boven en onder open")
+snede(axs[3], [0, 0, 0], [1, 0, 0], (1, 2), "Verticale snede x=0: verzonken muurschroeven (1 boven midden)")
 for a in axs[2:]:
     a.set_xlabel("Y (omhoog)")
 plt.tight_layout(); plt.savefig("doorsneden.png", dpi=110)

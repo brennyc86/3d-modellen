@@ -9,19 +9,20 @@ achter het apparaat: **5 mm**.
 
 | Deel | STL | Wat |
 |---|---|---|
-| Muurplaat | [`muurplaat.stl`](muurplaat.stl) | Trapezium 67 × 86 × 5 mm, **smal boven, breed onder**. Zijkanten en bovenrand 45° ondergesneden (zwaluwstaart), onderrand 45° afgeschuind. 3 verzonken gaten voor 4 mm schroeven. |
-| 2 rails | [`rails_2x.stl`](rails_2x.stl) | Links en rechts, elk 32 × 95 × 4,7 mm, met 2 verzonken M4-gaten in het **75 × 75 mm** patroon achterop de boordcomputer. Binnenkant = negatief van de muurplaat + 0,3 mm speling. Bovenaan een kopje dat over de bovenrand van de plaat grijpt. |
+| Muurplaat | [`muurplaat.stl`](muurplaat.stl) | Trapezium 68 × 86 × 5 mm, **smal boven, breed onder**. Zijkanten en bovenrand 45° ondergesneden (zwaluwstaart), onderrand 45° afgeschuind. 3 verzonken gaten voor 4 mm schroeven: **1 midden boven**, 2 onder. |
+| 2 rails | [`rails_2x.stl`](rails_2x.stl) | Links en rechts, elk 32 × 95 × 4,7 mm, met 2 verzonken M4-gaten in het **75 × 75 mm** patroon achterop de boordcomputer. Binnenkant = negatief van de muurplaat + 0,3 mm speling. Boven en onder open: geen harde aanslag. |
 
 Ophangen: boordcomputer iets boven de muurplaat houden en de rails van boven over de
 plaat naar beneden laten zakken.
 
 - **Van de muur af:** kan niet — de 45°-zwaluwstaart aan beide zijkanten houdt hem vast.
-- **Links/rechts en omlaag:** de plaat loopt 7° per kant taps (breder naar onder). De rails
-  glijden er met hun wijde onderkant makkelijk overheen en klemmen zich na ca. 2,4 mm
+- **Links/rechts en omlaag:** de plaat loopt 10° per kant taps (breder naar onder). De rails
+  glijden er met hun wijde onderkant makkelijk overheen en klemmen zich na ca. 1,7 mm
   inzakken vast. Gewicht = klemkracht, en hij centreert zichzelf.
-- **Reserve-aanslag:** het kopje bovenaan de rails komt 0,3 mm daarna op de bovenrand
-  van de plaat. Die rand is ondergesneden, dus het kopje trekt de bovenkant ook naar de muur.
-- Afnemen: recht omhoog tillen.
+- **Geen aanslag (v2):** valt de print wat ruimer uit of lijnt het niet perfect, dan zakt hij
+  gewoon verder (0,6 mm per 0,1 mm extra speling) en klemt alsnog op de schuine randen.
+- **Zelfremmend:** 10° ligt onder de wrijvingshoek van PLA/PETG (μ 0,2–0,3 → 11–17°), dus hij
+  blijft zitten en schiet niet terug omhoog. Afnemen: met een flinke ruk of tik recht omhoog.
 
 Waarom twee losse rails en geen hele plaat: met rails is de dikte gelijk aan die van de
 muurplaat (5 mm), een hele plaat met kanaal komt op ±9 mm. De rails worden door de vier
@@ -35,7 +36,10 @@ schroefgaten exact gepositioneerd, je hoeft niets uit te lijnen.
   De kop zakt volledig in de rail (verzinking aan de muurkant).
 - **Muurplaat:** 3× 4 mm verzonken spaanplaat-/houtschroef (kop Ø8), lengte naar ondergrond
   (bv. 4×20 in hout/multiplex). Kop zakt volledig in de plaat, zodat de rails er vlak overheen glijden.
-- Plaat **met de smalle kant naar boven** monteren, en waterpas (de rails volgen de plaat).
+- Plaat **met de smalle kant naar boven**. Eerst alleen de bovenste schroef (midden): de plaat
+  hangt dan op zijn eigen gewicht vanzelf lood. Daarna de 2 onderste erin. Twee onder (i.p.v. één)
+  omdat de taps zijwaartse klemkracht geeft: zo kan de plaat niet om de bovenste schroef draaien
+  en vang je een gat dat net op een naad of in zacht materiaal valt op.
 
 ## Printadvies
 
@@ -43,8 +47,8 @@ schroefgaten exact gepositioneerd, je hoeft niets uit te lijnen.
 - 4 perimeters / 100% infill (kleine delen, dan is vol het sterkst), 0,2 mm laag.
 - **Muurplaat:** muurkant (de smalste kant) op het bed. **Rails:** staan in de STL al goed:
   kant tegen de boordcomputer op het bed. Alle schuine vlakken zijn 45°: geen support nodig.
-- Te strak? `SPELING` in `beugel.py` iets hoger (0,4). Te los: zakt alleen verder in,
-  het kopje vangt hem op.
+- Te strak? `SPELING` in `beugel.py` iets hoger (0,4). Te los: zakt alleen verder in en
+  klemt dan lager (rails zijn boven en onder open).
 
 ## Maten aanpassen
 

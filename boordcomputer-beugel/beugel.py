@@ -17,8 +17,12 @@ vallen en naar beneden schuiven.
   - taps (TAPS gr per kant) -> de rails komen met hun brede onderkant over de smalle
                                bovenkant; hoe verder omlaag, hoe strakker: klemt zich
                                vast naar onder en centreert links/rechts
-  - kopje bovenaan elke rail -> harde aanslag op de (ondergesneden) bovenrand van de
-                               plaat; die schuine rand trekt de bovenkant naar de muur
+  - GEEN harde aanslag (v2): lijnt het niet perfect uit, dan zakt het verder door
+    en klemt het alsnog op de schuine randen. Rails zijn boven en onder open.
+  - 10 gr < atan(mu) (PLA/PETG mu 0,2-0,3 -> 11-17 gr): zelfremmend, blijft zitten;
+    losnemen met een flinke ruk/tik recht omhoog.
+Muurplaat: eerst 1 schroef bovenin het midden (hangt dan vanzelf lood), daarna de
+2 onderste voor de definitieve bevestiging.
 Rails en muurplaat zijn even dik: totale opbouw = DIK (5 mm).
 
 Coordinaten (gemonteerd): X horizontaal, Y omhoog, Z van de muur af.
@@ -38,7 +42,7 @@ HOH       = 75.0    # gatenpatroon achterop boordcomputer (vierkant, h.o.h.)
 DIK       = 5.0     # dikte muurplaat = dikte rails = totale opbouw
 LAND      = 1.0     # recht stukje bovenaan de zwaluwstaart (geen messcherpe rand)
 ZWALUW    = DIK - LAND   # 45 gr -> ondersnijding horizontaal = hoogte schuine deel
-TAPS      = 7.0     # tapshoek per zijde (graden); 7 gr: ca 2,5 mm inzakken op 0,3 speling
+TAPS      = 10.0    # tapshoek per zijde (graden); 10 gr: ca 1,7 mm inzakken op 0,3 speling
 SPELING   = 0.3     # speling per zijde (horizontaal gemeten)
 TIP       = 1.0     # rail-lip: recht stukje bij de muur (geen messcherpe lip)
 MUUR_GAP  = 0.3     # rails blijven zoveel van de muur af (wiebelen voorkomen)
@@ -50,7 +54,7 @@ W_REF       = 32.4  # halve breedte op y = -HOH/2 (onderste railgat, breedste pu
 
 # rails
 RAIL_BUITEN = 44.0  # x buitenkant rail
-RAIL_BINNEN = 12.0  # x binnenkant kopje (grijpt over de bovenrand)
+RAIL_BINNEN = 12.0  # x binnenkant ruw blok (alles binnen de plaatomtrek wordt weggesneden)
 RAIL_BOVEN  = 48.0
 RAIL_ONDER  = -47.0
 
@@ -60,13 +64,12 @@ M4_KOP    = 8.6     # verzinking aan muurkant van de rail (90 gr)
 # schroeven muur: 4 mm spaanplaat-/houtschroef verzonken, kop 8 mm
 MUUR_GAT  = 4.5
 MUUR_KOP  = 8.6
-MUUR_SCHR = [(-12.0, 29.0), (12.0, 29.0), (0.0, -32.0)]
+MUUR_SCHR = [(0.0, 30.0), (-14.0, -34.0), (14.0, -34.0)]  # 1 midden boven, 2 onder
 
 QS = 64
 # ============================================================
 TAN = math.tan(math.radians(TAPS))
 ZAK = SPELING / TAN        # zo ver zakken de rails tot de taps klemt
-KOP_GAP = ZAK + 0.3        # kopje raakt pas als de taps 0,3 mm te los is (reserve-aanslag)
 OPEN = 40.0                # uitsparing loopt onder de plaat ver door (rails onder open)
 
 
@@ -128,7 +131,7 @@ def muurplaat():
 
 def uitsparing():
     """Negatief van de muurplaat + speling: dit gaat uit de rails."""
-    c, g = SPELING, KOP_GAP
+    c, g = SPELING, OPEN  # boven open: geen aanslag
     s = -ZWALUW
     lof = hull_lagen([(-1.0, trap(c + s, g + s, OPEN)),
                       (0.0, trap(c + s, g + s, OPEN)),
@@ -169,4 +172,4 @@ if __name__ == "__main__":
     rails.export("rails_2x.stl")
     print("muurplaat", plaat.extents.round(2), "vol %.1f cm3" % (plaat.volume / 1000))
     print("rails    ", rails.extents.round(2), "vol %.1f cm3" % (rails.volume / 1000))
-    print("inzakken tot taps klemt: %.2f mm (kopje-ruimte %.2f)" % (ZAK, KOP_GAP))
+    print("inzakken tot taps klemt: %.2f mm; per 0,1 mm extra speling %.2f mm verder" % (ZAK, 0.1 / TAN))
