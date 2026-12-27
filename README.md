@@ -12,6 +12,7 @@ kant-en-klare STL's, previews en een eigen README.
 | [`a1mini-boot-montage`](a1mini-boot-montage/) | Pootklemmen om een Bambu Lab A1 mini vast te zetten op een (te krap) plankje op de zeilboot. Schroeven binnen de footprint. | ✅ v1 |
 | [`airtag-kattentuig`](airtag-kattentuig/) | Houder voor een Ø35 × 8 mm tracker aan een kattentuigje. Eén stuk TPU, geen support en nergens een brug: tag onder een 2,2 mm lip, twee uitstulpingen met een rechtopstaand riemgat van 15 × 8 mm. Bak is in doorsnede een kiezel; twee losse ogen plus een dubbel oog (tri-glide) om hem op een kort stuk riem te klemmen. | ✅ v8 |
 | [`kangoo-haakje`](kangoo-haakje/) | Haakje voor sierverlichting in de Kangoo: gladde pen met kleine klikribbel (M3/M4/M5/M6/M8) voor de schroefdraadgaten, draad blijft ongemoeid; plus variant met losse bout. Draadmaat nog niet bevestigd. | 🧪 v3 (maat testen) |
+| [`boordcomputer-beugel`](boordcomputer-beugel/) | Onzichtbare ophanging boordcomputer (75×75 gatenpatroon): trapezium-muurplaat + 2 rails, 45° zwaluwstaart en 7° taps die zich onder eigen gewicht vastklemt, alle schroeven verzonken, totaal 5 mm dik. Geen support. | 🧪 v1 (proefprint) |
 
 ## Zelf opnieuw genereren
 
